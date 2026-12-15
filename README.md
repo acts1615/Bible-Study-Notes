@@ -35,25 +35,6 @@
 `const BIBLE_X = {"창세기":{...}}` 형태의 파일도 66권이면 그대로 추가할 수 있습니다.
 
 ## 배포
-`main`에 올리면 GitHub Actions가 자동으로 GitHub Pages에 배포합니다.
-(저장소 Settings → Pages → Source 를 **GitHub Actions**로 한 번 지정)
-
-## 출처
-개역한글 본문: 대한성서공회 (저작권 보호기간 만료). 자세한 내용은 THIRD_PARTY.md.
-
-## 버전 표시
-화면 왼쪽 위에 `ver 1.0.a.1` 처럼 표시됩니다. 올릴 때마다 `node tools/bump.js` 를 실행하면 맨 뒤 숫자부터 올라갑니다.
-(숫자 1-9 → 9 다음은 알파벳 a→b, 숫자는 1로 / z 다음은 앞자리가 올라감)
-
-## 앱으로 설치 (PWA)
-Pages 주소(https)에서 크롬/엣지로 열면 왼쪽 메뉴에 **⬇ 앱으로 설치** 버튼이 나타납니다.
-설치하면 바탕화면·시작 메뉴 아이콘으로 열리고, 인터넷이 없어도 개역한글 보기가 됩니다.
-노트 폴더를 연결할 때 브라우저가 묻는 허용 창에서 **"방문할 때마다 허용"**을 고르면 다음부터 다시 묻지 않을 수 있습니다.
-`node tools/bump.js` 는 화면 버전과 `sw.js` 의 캐시 버전을 함께 올립니다.
-
-## 교리·신조 (`doctrine/`)
-하이델베르크 요리문답, 웨스트민스터 소요리문답·대요리문답·신앙고백서, 벨직 신앙고백서, 도르트 신조를 기본으로 내장합니다. 문답·조항마다 메모를 달 수 있고, 메모의 성경 구절은 백링크로 이어집니다.
-**교리 비교:** 6분야 54주제(신론·인간론·기독론·구원론·교회론·종말론)마다 여섯 문서의 해당 문답·조항을 나란히 보여 줍니다(`doctrine/compare.json`). 주제 분류는 본문을 읽고 정리한 것이며 오류가 있을 수 있습니다.
-문서를 더 넣으려면 `doctrine/<id>.json` 을 추가하고 `doctrine/index.json` 에 등록하거나, 화면의 **＋ 교리 파일 추가**를 쓰세요.
-
-**저작권 표시:** 이 문서들의 한국어 본문은 Ligonier Ministries(https://ko.ligonier.org/resources/creeds-and-confessions/)에서 가져왔으며 © Ligonier Ministries. All Rights Reserved. 이며 저작권은 원저작권자에게 있습니다. 개인 연구·학습 용도로 출처를 표시해 싣습니다. 권리자의 요청이 있으면 즉시 삭제합니다. 소요리문답의 성경 구절 참조는 「웨스트민스터 성경 소요리문답」 PDF를 바탕으로 입력했습니다. 자세한 내용은 THIRD_PARTY.md.
+`main`에 push하면 Cloudflare Pages(Git 연동)가 자동으로 배포합니다. 주소: https://bsnotes.pages.dev
+버전은 `node tools/bump.js`로 올립니다(`index.html`의 `VER`과 `sw.js` 캐시 이름이 함께 바뀝니다).
+작업 구조와 규칙은 `CLAUDE.md`에 정리해 두었습니다.
